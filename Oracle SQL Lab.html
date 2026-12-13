@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Oracle SQL Lab</title>
+<meta name="claude:search" content="Interactive Oracle SQL study site with 25 topics from handwritten notes, a built-in SQL engine on EMP and DEPT tables, and a step-by-step visualizer showing FROM, WHERE, GROUP BY, HAVING, SELECT and ORDER BY running. Similar to an SQL playground or query visualizer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f5f1;--fg:#1c1c1a;--card:#fff;--bd:#d9d8d0;--ac:#c2410c;--mut:#6a6a64;--ok:#dcfce7;--no:#fee2e2;--hi:#fde68a;--code:#f0efe9}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ececE6;--card:#222220;--bd:#3a3a36;--ac:#fb923c;--mut:#a3a39b;--ok:#14532d;--no:#7f1d1d;--hi:#854d0e;--code:#2b2b28}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ececE6;--card:#222220;--bd:#3a3a36;--ac:#fb923c;--mut:#a3a39b;--ok:#14532d;--no:#7f1d1d;--hi:#854d0e;--code:#2b2b28}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0}.m{color:var(--mut);font-size:13px;margin:4px 0}
+.wrap{display:grid;grid-template-columns:270px 1fr;gap:0}
+aside{border-right:1px solid var(--bd);padding:8px;max-height:calc(100vh - 56px);overflow-y:auto}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--fg);padding:7px 9px;border-radius:7px;cursor:pointer;font:inherit}
+aside button:hover{background:var(--code)}aside button.on{background:var(--ac);color:#fff}
+main{padding:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:20px}ul{margin:8px 0;padding-left:20px}
+textarea{width:100%;min-height:96px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--code);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:10px}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:7px;padding:7px 13px;cursor:pointer;font:inherit;margin:6px 6px 0 0}
+button.b.s{background:var(--code);color:var(--fg);border:1px solid var(--bd)}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ex button{background:var(--code);color:var(--fg);border:1px solid var(--bd);border-radius:14px;padding:3px 10px;cursor:pointer;font:12px ui-monospace,Menlo,monospace;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{overflow-x:auto;max-width:100%}table{border-collapse:collapse;font-size:13px;margin:6px 0}th,td{border:1px solid var(--bd);padding:3px 8px;text-align:left;white-space:nowrap}th{background:var(--code)}
+tr.ok td{background:var(--ok)}tr.no td{background:var(--no);text-decoration:line-through;opacity:.8}tr.pend td{opacity:.45}tr.cur td{outline:2px solid var(--ac);background:var(--hi)}
+i{color:var(--mut)}.err{color:#b91c1c;font-weight:600;white-space:pre-wrap}
+.chip{border:1px solid var(--bd);background:var(--code);color:var(--fg);border-radius:14px;padding:2px 10px;cursor:pointer;font:12px system-ui}.chip.on{background:var(--ac);color:#fff}
+#chips span{margin:0 4px;color:var(--mut)}pre{background:var(--code);border-radius:8px;padding:8px 10px;white-space:pre-wrap;margin:8px 0;font:13px ui-monospace,Menlo,monospace}.hl{background:var(--hi);border-radius:3px;font-weight:700}
+.grp{border:1px dashed var(--bd);border-radius:8px;padding:4px 8px;margin:6px 0}.grp.no{opacity:.55}.tx{font-weight:600;margin:6px 0}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}aside{max-height:190px;border-right:0;border-bottom:1px solid var(--bd)}}
+html:root:root{--ac:#059669}
+@media(prefers-color-scheme:dark){html:root:root:root{--bg:#0a0f1e;--fg:#e6e9f2;--card:#101830;--bd:#243050;--ac:#10b981;--mut:#8b95b0;--ok:#064e3b;--no:#7f1d1d;--hi:#854d0e;--code:#0c1428}}
+#top{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);flex-wrap:wrap}.lg{font-size:17px}
+#task{padding:10px 14px;border-bottom:1px solid var(--bd);border-left:4px solid var(--ac);font-size:16px}.tl{color:var(--ac);font-weight:700;letter-spacing:.08em}
+.g{display:grid;grid-template-columns:250px minmax(0,1fr) 340px}
+.g aside{max-height:none}.tp{font-weight:600;border-top:1px solid var(--bd)}aside .sb{padding-left:22px;font-size:13px;color:var(--mut)}aside .sb.on{background:var(--ac);color:#fff}
+.mid,.rt{padding:12px;min-width:0}.bar{display:flex;flex-wrap:wrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ph{font-weight:700;color:#3b82f6;border-bottom:2px solid #3b82f6;display:inline-block;margin-bottom:6px}.ph.gr{color:var(--ac);border-color:var(--ac)}
+.box{border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:8px;padding:8px;margin-top:10px;white-space:pre-wrap}#fb{margin-top:8px;font-weight:600}.okc{color:var(--ac)}
+.rt{align-self:start}.rt h2{font-size:18px}textarea{min-height:130px}
+@media(max-width:1000px){.g{grid-template-columns:1fr}.two{grid-template-columns:1fr}.g aside{max-height:200px;overflow-y:auto}}
+</style></head><body>
+<div id="top"><b class="lg">Oracle SQL Lab</b><span class="m" id="prog"></span><span style="flex:1"></span><button class="b s" id="prv">‹</button><span id="cnt" class="m"></span><button class="b s" id="nxt">›</button></div>
+<div id="task"><span class="tl">YOUR TASK:</span> <span id="tk"></span></div>
+<div class="g"><aside id="side"></aside>
+<section class="mid">
+<div class="card"><div class="bar"><button class="b" id="run">▶ Run</button><button class="b s" id="stp">👣 Step through</button><button class="b" id="chk">✔ Check answer</button><button class="b s" id="hnt">💡 Hint</button><button class="b s" id="sol">👁 Solution</button><button class="b s" id="rst">Reset data</button></div>
+<textarea id="sql" spellcheck="false" placeholder="Write your Oracle SQL here (Ctrl+Enter to run). Separate several statements with ;"></textarea><div id="fb"></div>
+<details><summary class="m">Tables in database</summary><div class="m" id="tbs"></div></details></div>
+<div class="two"><div class="card"><div class="ph">Data Output</div><div id="res"><p class="m">No results yet. Write a query and press Run.</p></div></div><div class="card"><div class="ph gr">Expected Output <span class="m" id="exn"></span></div><div id="exp"></div></div></div>
+<div class="card" id="viz" hidden><b>How the query runs</b><div id="chips" style="margin:8px 0"></div><pre id="qh"></pre>
+<div><button class="b s" id="f">⏮</button><button class="b s" id="p">◀ Back</button><button class="b" id="n">Next ▶</button><button class="b s" id="l">⏭</button><button class="b s" id="play">▶ Auto</button> <span class="m" id="pos"></span></div>
+<div id="sd"></div></div>
+</section>
+<section class="rt card"><div class="ph">LEARN</div><h2 id="st"></h2><p class="m" id="tn"></p><p id="ex1"></p><div class="m">Example</div><pre id="exq"></pre><button class="b s" id="lde">Load example into editor</button><div id="hbox" class="box" hidden></div><div id="sbox" class="box" hidden></div></section></div>
+<script>
+const TP=[
+['1. Database basics',[
+['What is a DBMS','Software that maintains and manages the database. It gives two features: security and authorization. Data is stored as files and a query language is used to communicate with it.',`SELECT * FROM dept`,'Display all the details of the department table.',`SELECT * FROM dept`,'Use * to select every column.'],
+['Types of DBMS','Network, Hierarchical, Relational (RDBMS, uses SQL) and Object-oriented DBMS. Oracle is a relational DBMS.',`SELECT dname FROM dept`,'Display only the location of every department.',`SELECT loc FROM dept`],
+['DBMS vs RDBMS','DBMS stores data as files; RDBMS stores data as tables (rows and columns) and uses Structured Query Language (SQL).',`SELECT * FROM emp`,'Display ename and salary of all employees.',`SELECT ename, sal FROM emp`]]],
+['2. Table structure',[
+['Table, rows, columns and cells','A table is a combination of rows (records) and columns (attributes / fields). A cell is the intersection of a row and a column and stores one value.',`SELECT * FROM emp WHERE empno=7369`,'Display the record of employee number 7902.',`SELECT * FROM emp WHERE empno=7902`,'WHERE picks rows.'],
+['DESC: structure of a table','DESC table_name lists the columns of a table.',`DESC emp`,'Show the structure of the DEPT table.',`DESC dept`]]],
+['3. Data types',[
+['CHAR','Fixed-length text (up to 2000). Unused memory is wasted, so use it for fixed data like phone number, pincode, Aadhaar.',`SELECT job, LENGTH(job) FROM emp`,'Show ename and the length of each name.',`SELECT ename, LENGTH(ename) FROM emp`],
+['VARCHAR / VARCHAR2','Variable-length text, no memory wasted. VARCHAR2 is the updated version (up to 4000). Text goes inside single quotes.',`SELECT ename||' works as '||job FROM emp`,'Show ename and job joined with a dash, like SMITH-CLERK.',`SELECT ename||'-'||job FROM emp`,'Join with ||'],
+['NUMBER(precision, scale)','Precision = total digits (1 to 38), scale = digits after the decimal point. NUMBER(5,2) can store 123.45.',`SELECT ename, sal/7 FROM emp`,'Show ename and sal/7 rounded to 2 decimals.',`SELECT ename, ROUND(sal/7,2) FROM emp`],
+['DATE','Stores a date as DD-MON-YY or DD-MON-YYYY. Dates are written in single quotes.',`SELECT ename, hiredate FROM emp WHERE hiredate > '01-JAN-82'`,'Show ename and hiredate of employees hired during 1981.',`SELECT ename, hiredate FROM emp WHERE hiredate BETWEEN '01-JAN-81' AND '31-DEC-81'`],
+['CLOB and BLOB','CLOB stores large text (pdf, doc, word) and BLOB stores large binary data (photo, video, mp3, mp4), both up to 4GB. They are not shown in this lab tables.',`DESC emp`,'Count the employees.',`SELECT COUNT(*) FROM emp`]]],
+['4. Constraints',[
+['UNIQUE and NOT NULL','Constraints are rules given to columns for validation. UNIQUE does not accept duplicates; NOT NULL does not accept null. (This lab stores the structure but does not enforce them.)',`CREATE TABLE cus (cid NUMBER(3) UNIQUE, cname VARCHAR2(20) NOT NULL); DESC cus`,'Create table customer with cid NUMBER(3) UNIQUE and cname VARCHAR2(20) NOT NULL, then DESC it.',`CREATE TABLE customer (cid NUMBER(3) UNIQUE, cname VARCHAR2(20) NOT NULL); DESC customer`],
+['CHECK','Adds an extra condition. The value is accepted only if the condition is true, otherwise it is rejected. Example: check(sal>0).',`CREATE TABLE emp2 (eid NUMBER(3), sal NUMBER(8,2) CHECK(sal>0)); DESC emp2`,'Create table item with price NUMBER(8,2) CHECK(price>0), then DESC it.',`CREATE TABLE item (price NUMBER(8,2) CHECK(price>0)); DESC item`],
+['DEFAULT','Assigns a value automatically when none is given for a column.',`CREATE TABLE t1 (qty NUMBER(2) DEFAULT 1); DESC t1`,'Create table order1 with qty NUMBER(2) DEFAULT 1, then DESC it.',`CREATE TABLE order1 (qty NUMBER(2) DEFAULT 1); DESC order1`],
+['PRIMARY KEY','Identifies a record uniquely. It is UNIQUE + NOT NULL together, only one per table, not mandatory but highly recommended.',`CREATE TABLE product (pid NUMBER(3) PRIMARY KEY, pname VARCHAR2(20)); DESC product`,'Create table product2 with pid NUMBER(3) PRIMARY KEY and pname VARCHAR2(20), then DESC it.',`CREATE TABLE product2 (pid NUMBER(3) PRIMARY KEY, pname VARCHAR2(20)); DESC product2`],
+['FOREIGN KEY','Connects two tables. It is the primary key of the parent table used in the child table; it accepts duplicates and nulls (referential integrity). EMP.DEPTNO refers to DEPT.DEPTNO.',`SELECT ename, dname FROM emp, dept WHERE emp.deptno=dept.deptno`,'Show how many employees each deptno (foreign key) has.',`SELECT deptno, COUNT(*) FROM emp GROUP BY deptno`]]],
+['5. Types of SQL statements',[
+['DDL, DML, TCL, DCL, DQL','DDL: CREATE, RENAME, ALTER, TRUNCATE, DROP. DML: INSERT, UPDATE, DELETE. TCL: COMMIT, SAVEPOINT, ROLLBACK. DCL: GRANT, REVOKE. DQL: SELECT.',`SELECT * FROM dept`,'SELECT is a DQL statement. Display job and ename of all employees.',`SELECT job, ename FROM emp`]]],
+['6. DQL: Select, Projection, Selection',[
+['Select and Projection','Projection means retrieving only some columns. Syntax: SELECT col1, col2 FROM table;',`SELECT ename, sal FROM emp`,'Display ename and job of all employees.',`SELECT ename, job FROM emp`],
+['Selection','Selection retrieves both columns and rows (columns after SELECT, rows by WHERE).',`SELECT ename, sal FROM emp WHERE deptno=10`,'Display ename and sal of employees in department 30.',`SELECT ename, sal FROM emp WHERE deptno=30`],
+['Order of execution, asterisk, semicolon','FROM runs first (opens the table), then SELECT prepares the result table. * means all columns and ; ends the query.',`SELECT * FROM emp`,'Display all details of the employees.',`SELECT * FROM emp`,'Use Step through to watch FROM then SELECT.'],
+['DISTINCT','Removes duplicate rows from the result. It is the first argument of SELECT; with many columns it removes duplicate combinations.',`SELECT DISTINCT job FROM emp`,'Show the different salaries in the EMP table.',`SELECT DISTINCT sal FROM emp`],
+['Expressions','Operands (column names or values) joined by operators. Characters and dates are case-sensitive and written in single quotes.',`SELECT ename, sal*12 FROM emp`,'Show ename and annual salary with a hike of 10%.',`SELECT ename, sal*12+sal*12*10/100 FROM emp`],
+['Alias','A temporary name for a column or expression, with or without AS; use double quotes or underscore.',`SELECT sal*12 AS "Annual_SAL", sal*6 half_term FROM emp`,'Show ename and half-term salary (sal*6) with alias HALF_TERM_SAL.',`SELECT ename, sal*6 AS half_term_sal FROM emp`]]],
+['7. WHERE clause and operators',[
+['WHERE clause','Filters records. It runs row by row after FROM. Character and date values are case-sensitive.',`SELECT * FROM emp WHERE ename='SMITH'`,'Display details of employees working as CLERK.',`SELECT * FROM emp WHERE job='CLERK'`,'Values are in uppercase and single quotes.'],
+['AND','Binary operator: true only when all conditions are true.',`SELECT ename FROM emp WHERE deptno=20 AND sal>=3000`,'Names of employees working in dept 30 and earning more than 1500.',`SELECT ename FROM emp WHERE deptno=30 AND sal>1500`],
+['OR','Binary operator: true when any one condition is true.',`SELECT ename FROM emp WHERE deptno=10 OR deptno=20`,'Details of employees working as MANAGER or ANALYST.',`SELECT * FROM emp WHERE job='MANAGER' OR job='ANALYST'`],
+['NOT','Unary operator that reverses the result. Same as != or <>.',`SELECT * FROM emp WHERE NOT job='CLERK'`,'Details of employees except those working in dept 10 or 30.',`SELECT * FROM emp WHERE NOT deptno=10 AND NOT deptno=30`],
+['LIKE with %','Pattern matching. % matches any number of characters, even none.',`SELECT ename FROM emp WHERE ename LIKE 'A%'`,'Names of employees that end with S.',`SELECT ename FROM emp WHERE ename LIKE '%S'`],
+['LIKE with _','_ matches exactly one character.',`SELECT ename FROM emp WHERE ename LIKE '_A%'`,'Names of employees having R as the third character.',`SELECT ename FROM emp WHERE ename LIKE '__R%'`],
+['NOT LIKE','Same as LIKE, but rejects the matching values.',`SELECT ename FROM emp WHERE ename NOT LIKE 'A%'`,'Names of employees that do not contain the letter A.',`SELECT ename FROM emp WHERE ename NOT LIKE '%A%'`],
+['BETWEEN','Use when you have a range. It is inclusive of both ends and the range cannot be swapped.',`SELECT ename, sal FROM emp WHERE sal BETWEEN 1000 AND 2000`,'Details of employees hired during 1982.',`SELECT * FROM emp WHERE hiredate BETWEEN '01-JAN-82' AND '31-DEC-82'`],
+['NOT BETWEEN','Rejects the values inside the range.',`SELECT ename, sal FROM emp WHERE sal NOT BETWEEN 1000 AND 2000`,'Details of employees except those earning 1000 to 3000.',`SELECT * FROM emp WHERE sal NOT BETWEEN 1000 AND 3000`],
+['IS NULL','Compares with null values (= NULL never works).',`SELECT ename FROM emp WHERE comm IS NULL`,'Names of employees in dept 30 who do not earn commission.',`SELECT ename FROM emp WHERE comm IS NULL AND deptno=30`],
+['IS NOT NULL','Compares with values that are not null.',`SELECT ename, comm FROM emp WHERE comm IS NOT NULL`,'Name and salary of employees earning commission.',`SELECT ename, sal FROM emp WHERE comm IS NOT NULL`],
+['IN','Matches any value in a list (shorter than many ORs).',`SELECT ename FROM emp WHERE deptno IN (10,30)`,'Names of employees working as CLERK in dept 10 or 30 (use IN).',`SELECT ename FROM emp WHERE job='CLERK' AND deptno IN (10,30)`]]],
+['8. Functions: SRF and MRF',[
+['Single row and multi row functions','Functions are blocks of code that do a specific task. Single Row Function (SRF): one input gives one output, row by row. Multi Row Function (MRF): all inputs give one output, group by group.',`SELECT ename, LENGTH(ename) FROM emp`,'Show ename in lowercase for all employees.',`SELECT LOWER(ename) FROM emp`],
+['MAX, MIN, SUM, AVG, COUNT','The five multi row functions; each returns a single value for the whole table or group.',`SELECT MAX(sal), MIN(sal) FROM emp`,'Total salary and average salary of employees in dept 20.',`SELECT SUM(sal), AVG(sal) FROM emp WHERE deptno=20`],
+['Rules of multi row functions','No other column beside them; one argument only; not allowed in WHERE; nulls are ignored; * only inside COUNT.',`SELECT COUNT(*), COUNT(comm) FROM emp`,'Number of different jobs in EMP.',`SELECT COUNT(DISTINCT job) FROM emp`]]],
+['9. GROUP BY',[
+['GROUP BY','Groups the rows that have the same value; after it every clause works group by group. Order: FROM, WHERE, GROUP BY, SELECT.',`SELECT deptno, COUNT(*) FROM emp GROUP BY deptno`,'Total salary needed to pay the employees in each job.',`SELECT job, SUM(sal) FROM emp GROUP BY job`,'Use Step through to see the groups.'],
+['GROUP BY with WHERE','WHERE filters the rows first, then the remaining rows are grouped.',`SELECT deptno, AVG(sal) FROM emp WHERE job='CLERK' GROUP BY deptno`,'Number of SALESMAN in each department.',`SELECT deptno, COUNT(*) FROM emp WHERE job='SALESMAN' GROUP BY deptno`]]],
+['10. HAVING',[
+['HAVING','Filters groups (not rows). It runs after GROUP BY, accepts multi row functions and cannot be used without GROUP BY.',`SELECT deptno, COUNT(*) FROM emp GROUP BY deptno HAVING COUNT(*)>=4`,'Jobs having a maximum salary above 2600 (job and max sal).',`SELECT job, MAX(sal) FROM emp GROUP BY job HAVING MAX(sal)>2600`],
+['HAVING with WHERE','Order of execution: FROM, WHERE, GROUP BY, HAVING, SELECT. WHERE filters rows, HAVING filters groups.',`SELECT deptno, COUNT(*) FROM emp WHERE sal>1000 GROUP BY deptno HAVING COUNT(*)>=3`,'Salaries that are repeated in the EMP table (sal and times repeated).',`SELECT sal, COUNT(*) FROM emp GROUP BY sal HAVING COUNT(*)>1`]]],
+['11. ORDER BY',[
+['ORDER BY ascending and descending','Arranges the data in ascending (default) or descending order. It runs last, after SELECT.',`SELECT ename, sal FROM emp ORDER BY sal DESC`,'Display ename and sal from the lowest salary to the highest.',`SELECT ename, sal FROM emp ORDER BY sal ASC`],
+['ORDER BY many columns and alias','Sort by more than one column, an alias, an expression or a column position.',`SELECT ename, sal*12 annual FROM emp ORDER BY annual DESC`,'Show deptno, ename, sal ordered by deptno ascending and sal descending.',`SELECT deptno, ename, sal FROM emp ORDER BY deptno, sal DESC`]]],
+['12. Subqueries',[
+['Working procedure and Case 1','A query written inside another query. The inner query runs first and its output is passed to the outer query. Case 1: use it when the condition is indirect (unknown).',`SELECT ename FROM emp WHERE sal > (SELECT sal FROM emp WHERE ename='JONES')`,'Names of employees earning less than KING.',`SELECT ename FROM emp WHERE sal < (SELECT sal FROM emp WHERE ename='KING')`],
+['Case 2: data and condition in different tables','When the data comes from one table and the condition from another.',`SELECT dname FROM dept WHERE deptno=(SELECT deptno FROM emp WHERE ename='JAMES')`,'Details of the employees working in the location CHICAGO.',`SELECT * FROM emp WHERE deptno=(SELECT deptno FROM dept WHERE loc='CHICAGO')`],
+['Single row subquery','The inner query returns exactly one value, so normal operators (=, >, <) work.',`SELECT ename FROM emp WHERE job=(SELECT job FROM emp WHERE ename='JAMES')`,'Names of employees working in the same job as MILLER.',`SELECT ename FROM emp WHERE job=(SELECT job FROM emp WHERE ename='MILLER')`],
+['Multi row subquery with IN','The inner query returns more than one value; = cannot be used, use special operators like IN.',`SELECT ename FROM emp WHERE deptno IN (SELECT deptno FROM dept WHERE loc IN ('DALLAS','CHICAGO'))`,'Dname of the departments in which employees earn commission.',`SELECT dname FROM dept WHERE deptno IN (SELECT deptno FROM emp WHERE comm IS NOT NULL)`],
+['ALL','Special operator used with relational operators; true when all the conditions are satisfied.',`SELECT ename FROM emp WHERE sal > ALL (SELECT sal FROM emp WHERE job='SALESMAN')`,'Names of employees earning less than all the managers.',`SELECT ename FROM emp WHERE sal < ALL (SELECT sal FROM emp WHERE job='MANAGER')`],
+['ANY','True when any one condition is satisfied (ANY / ANYONE / AT LEAST).',`SELECT ename FROM emp WHERE sal < ANY (SELECT sal FROM emp WHERE ename='ALLEN')`,'Names of employees earning more than at least one manager.',`SELECT ename FROM emp WHERE sal > ANY (SELECT sal FROM emp WHERE job='MANAGER')`],
+['Nested subquery: 2nd and 3rd max','A query written inside a subquery (up to 255 levels). Used for Nth maximum / minimum salary.',`SELECT MAX(sal) FROM emp WHERE sal < (SELECT MAX(sal) FROM emp)`,'Find the third maximum salary.',`SELECT MAX(sal) FROM emp WHERE sal < (SELECT MAX(sal) FROM emp WHERE sal < (SELECT MAX(sal) FROM emp))`],
+['Employee and manager relation','Manager of an employee: empno = (SELECT mgr ...). Employees of a manager: mgr = (SELECT empno ...). EMPNO plays the role of EID.',`SELECT ename FROM emp WHERE empno=(SELECT mgr FROM emp WHERE ename='SMITH')`,'Names of the employees reporting to KING.',`SELECT ename FROM emp WHERE mgr=(SELECT empno FROM emp WHERE ename='KING')`]]],
+['13. Pseudo columns',[
+['ROWID','A false column present in every table. 18-character hexadecimal address of a row, static, created at insertion; gives fast access to data.',`SELECT ROWID, ename FROM emp WHERE ROWNUM<=3`,'Display ROWID and ename of employees in dept 10.',`SELECT ROWID, ename FROM emp WHERE deptno=10`],
+['ROWNUM','Serial number given to the result table, starts at 1 and increases by 1. It is dynamic and generated at execution time.',`SELECT ROWNUM, ename FROM emp`,'Display the first five records of EMP.',`SELECT * FROM emp WHERE ROWNUM<=5`],
+['Static ROWNUM: nth record','Give ROWNUM an alias in an inline view so it becomes static, then filter on the alias in the outer query.',`SELECT * FROM (SELECT ROWNUM AS slno, emp.* FROM emp) WHERE slno=2`,'Display the 5th record of EMP.',`SELECT * FROM (SELECT ROWNUM AS slno, emp.* FROM emp) WHERE slno=5`],
+['First half, second half, last N records','Combine the static ROWNUM with COUNT(*).',`SELECT * FROM (SELECT ROWNUM AS slno, emp.* FROM emp) WHERE slno < (SELECT COUNT(*)/2 FROM emp)`,'Display the last five records of EMP.',`SELECT * FROM (SELECT ROWNUM AS slno, emp.* FROM emp) WHERE slno > (SELECT COUNT(*) FROM emp)-5`],
+['Nth max / min with ROWNUM','Step 1: DISTINCT sal with ORDER BY. Step 2: add ROWNUM as slno. Step 3: filter slno = n.',`SELECT sal FROM (SELECT ROWNUM AS slno, sal FROM (SELECT DISTINCT sal FROM emp ORDER BY sal DESC)) WHERE slno=2`,'Find the third minimum salary.',`SELECT sal FROM (SELECT ROWNUM AS slno, sal FROM (SELECT DISTINCT sal FROM emp ORDER BY sal ASC)) WHERE slno=3`]]],
+['14. Joins',[
+['Cartesian (cross) join','Every row of table 1 is merged with all rows of table 2. Rows = product of both row counts, columns = sum. Avoid it; use inner join.',`SELECT ename, dname FROM emp, dept`,'Show ename and dname using CROSS JOIN.',`SELECT ename, dname FROM emp CROSS JOIN dept`,'Try Step through to see the row count.'],
+['Inner (equi) join','Generates only the matching records. Join condition: T1.col = T2.col.',`SELECT ename, dname FROM emp INNER JOIN dept ON emp.deptno=dept.deptno`,'Show ename, job, dname and loc of employees working as CLERK in ACCOUNTING.',`SELECT ename, job, dname, loc FROM emp, dept WHERE emp.deptno=dept.deptno AND job='CLERK' AND dname='ACCOUNTING'`,'Common column names need a prefix (emp.deptno) or you get ORA-00918.'],
+['Natural join','Joins on the columns with the same name. If there is no common column it behaves like a cartesian join. The common column appears once.',`SELECT * FROM emp NATURAL JOIN dept`,'Show ename and loc using NATURAL JOIN.',`SELECT ename, loc FROM emp NATURAL JOIN dept`],
+['Left outer join','Matching records plus the unmatched records of the left table.',`SELECT dname, ename FROM dept LEFT JOIN emp ON dept.deptno=emp.deptno`,'Show every employee name with its department name, keeping all employees (left join).',`SELECT ename, dname FROM emp LEFT JOIN dept ON emp.deptno=dept.deptno`],
+['Right outer join','Matching records plus the unmatched records of the right table.',`SELECT dname, ename FROM emp RIGHT JOIN dept ON emp.deptno=dept.deptno`,'Show dname and number of employees for every department including OPERATIONS.',`SELECT dname, COUNT(ename) FROM emp RIGHT JOIN dept ON emp.deptno=dept.deptno GROUP BY dname`],
+['Full outer join','Matching records plus unmatched records from both tables.',`SELECT dname, ename FROM emp FULL JOIN dept ON emp.deptno=dept.deptno`,'Show deptno from DEPT and ename from EMP with a FULL JOIN on deptno.',`SELECT dept.deptno, ename FROM emp FULL JOIN dept ON emp.deptno=dept.deptno`],
+['Self join','Joining a table with itself. Use two aliases: e1.mgr = e2.empno (e1 = employee, e2 = manager).',`SELECT e1.ename AS employee, e2.ename AS manager FROM emp e1, emp e2 WHERE e1.mgr=e2.empno`,'Employee name and manager name of employees working as CLERK.',`SELECT e1.ename, e2.ename FROM emp e1, emp e2 WHERE e1.mgr=e2.empno AND e1.job='CLERK'`],
+['Joining multiple tables','Combine inner joins and self joins in one query (emp e1, emp e2, dept d2 ...).',`SELECT e1.ename, e2.ename, d2.dname FROM emp e1, emp e2, dept d2 WHERE e1.mgr=e2.empno AND e2.deptno=d2.deptno`,'Employee name, manager name and manager dept location.',`SELECT e1.ename, e2.ename, d2.loc FROM emp e1, emp e2, dept d2 WHERE e1.mgr=e2.empno AND e2.deptno=d2.deptno`]]],
+['15. Correlated subqueries',[
+['Correlated subquery','Outer and inner query depend on each other: the outer runs partially, its value goes to the inner, the inner runs completely, then the outer finishes.',`SELECT ename, sal FROM emp e1 WHERE sal > (SELECT AVG(sal) FROM emp e2 WHERE e2.deptno=e1.deptno)`,'Names of employees earning more than the average salary of their own department.',`SELECT ename FROM emp e1 WHERE sal > (SELECT AVG(sal) FROM emp e2 WHERE e2.deptno=e1.deptno)`],
+['EXISTS','Unary operator; true if the subquery returns any value. Makes correlated subqueries efficient.',`SELECT dname FROM dept WHERE EXISTS (SELECT deptno FROM emp WHERE emp.deptno=dept.deptno)`,'Names of employees who are managers of somebody (use EXISTS).',`SELECT ename FROM emp e1 WHERE EXISTS (SELECT 1 FROM emp e2 WHERE e2.mgr=e1.empno)`],
+['NOT EXISTS','True if the subquery returns no value.',`SELECT dname FROM dept WHERE NOT EXISTS (SELECT deptno FROM emp WHERE emp.deptno=dept.deptno)`,'Names of employees who are not a manager of anybody.',`SELECT ename FROM emp e1 WHERE NOT EXISTS (SELECT 1 FROM emp e2 WHERE e2.mgr=e1.empno)`],
+['Nth max / min with a correlated subquery','COUNT(DISTINCT e2.sal) of salaries greater or equal gives the rank of each salary.',`SELECT DISTINCT e1.sal FROM emp e1 WHERE (SELECT COUNT(DISTINCT e2.sal) FROM emp e2 WHERE e1.sal<=e2.sal)=3`,'Find the 4th minimum salary.',`SELECT DISTINCT e1.sal FROM emp e1 WHERE (SELECT COUNT(DISTINCT e2.sal) FROM emp e2 WHERE e1.sal>=e2.sal)=4`]]],
+['16. Single row functions',[
+['LENGTH, UPPER, LOWER, INITCAP','LENGTH counts characters; UPPER and LOWER change case; INITCAP makes the first letter capital and the rest small.',`SELECT ename, LENGTH(ename), INITCAP(ename) FROM emp`,'Show ename in lowercase and its length for department 10.',`SELECT LOWER(ename), LENGTH(ename) FROM emp WHERE deptno=10`],
+['REVERSE and REPLACE','REVERSE flips a string. REPLACE(original, old, new) swaps text.',`SELECT REVERSE('SMITH'), REPLACE('Masker','M','D') FROM dual`,'Replace the letter A with * in every ename.',`SELECT REPLACE(ename,'A','*') FROM emp`],
+['SUBSTR','SUBSTR(string, position, length) extracts part of a string; a negative position counts from the right.',`SELECT SUBSTR('BANANA',2,3), SUBSTR('BANANA',-2,2) FROM dual`,'Names starting with a vowel (use SUBSTR and IN).',`SELECT ename FROM emp WHERE SUBSTR(ename,1,1) IN ('A','E','I','O','U')`],
+['INSTR','INSTR(string, sub, position, occurrence) returns the index of the substring, 0 if not found.',`SELECT INSTR('BANANA','A',1,2) FROM dual`,'Names containing at least two letter A (use INSTR).',`SELECT ename FROM emp WHERE INSTR(ename,'A',1,2)>0`],
+['MOD','Returns the remainder of a division. Used for even / odd checks.',`SELECT ename, MOD(sal,2) FROM emp`,'Details of employees earning an even salary.',`SELECT * FROM emp WHERE MOD(sal,2)=0`],
+['ROUND and TRUNC','ROUND gives the nearest value; TRUNC cuts the decimals.',`SELECT ROUND(5.9), TRUNC(5.9), ROUND(15.678,1) FROM dual`,'Show ename and sal/7 truncated to 1 decimal.',`SELECT ename, TRUNC(sal/7,1) FROM emp`],
+['NVL (null value logic)','NVL(arg1, arg2): if arg1 is null the result is arg2, otherwise arg1. Needed because sal + null = null.',`SELECT ename, sal+NVL(comm,0) FROM emp`,'Total pay (sal + comm) of the employees in dept 30.',`SELECT ename, sal+NVL(comm,0) FROM emp WHERE deptno=30`],
+['MONTHS_BETWEEN','Number of months between two dates.',`SELECT MONTHS_BETWEEN('31-MAR-26','31-DEC-25') FROM dual`,'Show ename and whole months worked up to 01-JAN-26 (rounded).',`SELECT ename, ROUND(MONTHS_BETWEEN('01-JAN-26',hiredate)) FROM emp`],
+['TO_CHAR','Extracts format models from a date: DY, DAY, MON, MONTH, YY, YYYY, DD, MM, HH12, HH24, MI, SS.',`SELECT ename, TO_CHAR(hiredate,'DY') FROM emp`,'Show ename and joining year (YYYY).',`SELECT ename, TO_CHAR(hiredate,'YYYY') FROM emp`]]],
+['17. Set operators',[
+['UNION','Combines the results of multiple queries and removes duplicates; output is sorted.',`SELECT deptno FROM emp UNION SELECT deptno FROM dept`,'Jobs of dept 10 combined with jobs of dept 20 (no duplicates).',`SELECT job FROM emp WHERE deptno=10 UNION SELECT job FROM emp WHERE deptno=20`],
+['UNION ALL','Same as UNION but keeps duplicate values.',`SELECT deptno FROM emp UNION ALL SELECT deptno FROM dept`,'Same jobs query as above but keep the duplicates.',`SELECT job FROM emp WHERE deptno=10 UNION ALL SELECT job FROM emp WHERE deptno=20`],
+['INTERSECT','Returns the common values of the queries.',`SELECT deptno FROM dept INTERSECT SELECT deptno FROM emp`,'Jobs that are present in both dept 10 and dept 20.',`SELECT job FROM emp WHERE deptno=10 INTERSECT SELECT job FROM emp WHERE deptno=20`],
+['MINUS','Returns rows of the first query that are not in the second.',`SELECT deptno FROM dept MINUS SELECT deptno FROM emp`,'Jobs present in dept 20 but not in dept 10.',`SELECT job FROM emp WHERE deptno=20 MINUS SELECT job FROM emp WHERE deptno=10`]]],
+['18. Window functions',[
+['ROW_NUMBER()','Assigns sequence numbers. Syntax: ROW_NUMBER() OVER ([PARTITION BY col] ORDER BY col [ASC|DESC]).',`SELECT ename, sal, ROW_NUMBER() OVER (ORDER BY sal DESC) AS rn FROM emp`,'Show ename, deptno and a row number inside each department ordered by sal desc.',`SELECT ename, deptno, ROW_NUMBER() OVER (PARTITION BY deptno ORDER BY sal DESC) FROM emp`],
+['RANK()','Generates the rank with gaps (ties share a rank, next rank is skipped).',`SELECT ename, sal, RANK() OVER (ORDER BY sal DESC) AS rk FROM emp`,'Show ename, sal and RANK() ordered by sal descending.',`SELECT ename, sal, RANK() OVER (ORDER BY sal DESC) FROM emp`],
+['DENSE_RANK()','Generates the rank without gaps. Recommended for nth max / min salary.',`SELECT ename, sal, DENSE_RANK() OVER (ORDER BY sal DESC) AS rk FROM emp`,'Find the 3rd maximum salary using DENSE_RANK.',`SELECT DISTINCT sal FROM (SELECT sal, DENSE_RANK() OVER (ORDER BY sal DESC) AS r FROM emp) WHERE r=3`],
+['Top N paid per department','Put the window function in an inline view and filter the rank.',`SELECT * FROM (SELECT emp.*, DENSE_RANK() OVER (PARTITION BY deptno ORDER BY sal DESC) AS salcat FROM emp) WHERE salcat<=3`,'Top 2 paid employees of each dept (ename, deptno, sal).',`SELECT ename, deptno, sal FROM (SELECT emp.*, DENSE_RANK() OVER (PARTITION BY deptno ORDER BY sal DESC) AS r FROM emp) WHERE r<=2`]]],
+['19. DDL',[
+['CREATE TABLE','Creates a table. Create the parent table first; a child table gets a FOREIGN KEY ... REFERENCES parent(col). DDL is auto-commit.',`CREATE TABLE product (pid NUMBER(3) PRIMARY KEY, pname VARCHAR2(20) NOT NULL, price NUMBER(8,2) CHECK(price>0), qty NUMBER(2) DEFAULT 1, mfd DATE); DESC product`,'Create table clerk2 with eid NUMBER(3) and ename VARCHAR2(20), then DESC it.',`CREATE TABLE clerk2 (eid NUMBER(3), ename VARCHAR2(20)); DESC clerk2`],
+['RENAME and ALTER','RENAME old TO new changes the table name. ALTER TABLE: ADD column, RENAME COLUMN a TO b, MODIFY column datatype/constraint, DROP COLUMN. (Explained here, not simulated.)',`ALTER TABLE cus ADD mail_id VARCHAR2(20)`,'Read the notes; try the statement in a real Oracle database.',``],
+['TRUNCATE','Deletes all records without affecting the table structure. Cannot be rolled back.',`CREATE TABLE tmp AS SELECT * FROM dept; TRUNCATE TABLE tmp; SELECT * FROM tmp`,'Copy EMP into emp_copy, truncate it and select from it.',`CREATE TABLE emp_copy AS SELECT * FROM emp; TRUNCATE TABLE emp_copy; SELECT * FROM emp_copy`],
+['DROP','Deletes the table from the database (it goes to the recycle bin).',`CREATE TABLE tmp AS SELECT * FROM dept; DROP TABLE tmp`,'Create t9 from DEPT, drop it, then display all departments.',`CREATE TABLE t9 AS SELECT * FROM dept; DROP TABLE t9; SELECT * FROM dept`],
+['FLASHBACK and PURGE','FLASHBACK TABLE t TO BEFORE DROP recovers a dropped table from the recycle bin. PURGE TABLE t deletes it from the recycle bin permanently. (Explained here, not simulated.)',`FLASHBACK TABLE clerk TO BEFORE DROP`,'Read the notes: difference between TRUNCATE and DROP, and DROP and PURGE.',``]]],
+['20. DML',[
+['INSERT','Adds values into a table. Not auto-commit (COMMIT saves).',`INSERT INTO dept VALUES (50,'HR','DELHI'); SELECT * FROM dept`,'Insert department 60, MARKETING, PUNE and display DEPT.',`INSERT INTO dept VALUES (60,'MARKETING','PUNE'); SELECT * FROM dept`],
+['INSERT with column list and NULL','Name the columns to fill; the others become NULL (or DEFAULT).',`INSERT INTO emp (empno, ename, deptno) VALUES (8000,'RAVI',10); SELECT * FROM emp WHERE empno=8000`,'Insert empno 8001, ename ASHA, sal 2000, deptno 20 and show that employee.',`INSERT INTO emp (empno, ename, sal, deptno) VALUES (8001,'ASHA',2000,20); SELECT * FROM emp WHERE empno=8001`],
+['UPDATE','Changes the existing values of a table; WHERE picks the rows.',`UPDATE emp SET sal=sal+500 WHERE deptno=10; SELECT ename, sal FROM emp WHERE deptno=10`,'Set the commission of SMITH to 100 and show his row.',`UPDATE emp SET comm=100 WHERE ename='SMITH'; SELECT * FROM emp WHERE ename='SMITH'`],
+['DELETE','Deletes all rows or particular rows.',`DELETE FROM emp WHERE job='CLERK'; SELECT * FROM emp`,'Delete the employees of dept 30 and count the remaining employees.',`DELETE FROM emp WHERE deptno=30; SELECT COUNT(*) FROM emp`]]],
+['21. TCL',[
+['COMMIT','Saves the transactions done by DML operations.',`DELETE FROM emp WHERE deptno=30; COMMIT; ROLLBACK; SELECT COUNT(*) FROM emp`,'Delete dept 30 employees, COMMIT, ROLLBACK and count employees.',`DELETE FROM emp WHERE deptno=30; COMMIT; ROLLBACK; SELECT COUNT(*) FROM emp`],
+['ROLLBACK','Performs undo for DML operations before COMMIT.',`DELETE FROM emp WHERE deptno=30; ROLLBACK; SELECT COUNT(*) FROM emp`,'Update all salaries to 0, ROLLBACK, then show the maximum salary.',`UPDATE emp SET sal=0; ROLLBACK; SELECT MAX(sal) FROM emp`],
+['SAVEPOINT','Marks a point in the transaction: SAVEPOINT name; ROLLBACK TO name; (Explained here, not simulated.)',`SAVEPOINT s1`,'Read the notes.',``],
+['Flashback vs Rollback; Truncate vs Delete','Rollback undoes recent changes before commit; Flashback recovers past data even after commit. Truncate removes all rows, cannot be rolled back and is faster; Delete can use WHERE, can be rolled back and is slower.',`DELETE FROM dept; ROLLBACK; SELECT * FROM dept`,'Delete everything from DEPT, roll back and show DEPT.',`DELETE FROM dept; ROLLBACK; SELECT * FROM dept`]]],
+['22. DCL',[
+['GRANT and REVOKE','Control data flow between users. GRANT select ON emp TO hr gives permission; REVOKE select ON emp FROM hr takes it back. (Needs two logins, not simulated.)',`GRANT SELECT ON emp TO hr`,'Read the notes (SCOTT grants, HR selects from SCOTT.EMP).',``]]],
+['23. Copying a table',[
+['CREATE TABLE ... AS SELECT','Copies the structure and data selected by a query into a new table.',`CREATE TABLE clerk AS SELECT * FROM emp WHERE job='CLERK'; SELECT * FROM clerk`,'Create table dept10 from the employees of dept 10 and show it.',`CREATE TABLE dept10 AS SELECT * FROM emp WHERE deptno=10; SELECT * FROM dept10`]]],
+['24. Attributes and keys',[
+['Key, non-key, prime and non-prime attributes','Key attribute (candidate key) identifies a record uniquely. Non-key: all others (name, age). Prime key: the key chosen as main identifier (phone_no). Non-prime: remaining keys (mail_id, aadhar, pan).',`SELECT COUNT(*), COUNT(DISTINCT empno), COUNT(DISTINCT ename) FROM emp`,'Check which has no duplicates: show COUNT(*) and COUNT(DISTINCT job).',`SELECT COUNT(*), COUNT(DISTINCT job) FROM emp`],
+['Composite, super and foreign key attributes','Composite key: two or more non-key attributes together identify a record (name, age). Super key: a set of key attributes. Foreign key attribute: behaves as an attribute of another entity (dno).',`SELECT DISTINCT job, deptno FROM emp`,'Show the number of different (job, deptno) combinations.',`SELECT COUNT(*) FROM (SELECT DISTINCT job, deptno FROM emp)`]]],
+['25. Functional dependency',[
+['Functional dependency and Total FD','An attribute determines another (EID → ENAME). Total FD: one attribute determines all the other attributes. Partial and transitive FD are listed in the notes.',`SELECT empno, COUNT(DISTINCT ename) FROM emp GROUP BY empno HAVING COUNT(DISTINCT ename)>1`,'Show job and how many different deptnos each job has (does job determine deptno?).',`SELECT job, COUNT(DISTINCT deptno) FROM emp GROUP BY job`]]]
+];
+
+// ---------- engine ----------
+const AG=new Set(['COUNT','SUM','AVG','MIN','MAX']),RES=new Set('FROM WHERE GROUP HAVING ORDER UNION INTERSECT MINUS JOIN INNER LEFT RIGHT FULL CROSS NATURAL ON SET VALUES SELECT AS'.split(' '));
+const MON='JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' '),DAY='SUNDAY MONDAY TUESDAY WEDNESDAY THURSDAY FRIDAY SATURDAY'.split(' ');
+const p2=n=>String(n).padStart(2,'0'),fd=d=>p2(d.getDate())+'-'+MON[d.getMonth()]+'-'+p2(d.getFullYear()%100);
+function pd(s){const m=/^(\d{1,2})-([A-Za-z]{3})[A-Za-z]*-(\d{2,4})$/.exec(String(s).trim());if(!m)return null;let y=+m[3];if(y<100)y+=y<50?2000:1900;return new Date(y,MON.indexOf(m[2].toUpperCase()),+m[1])}
+const sv=v=>v instanceof Date?fd(v):String(v),sv2=v=>v instanceof Date?+v:v;
+function cp(a,b){if(a==null||b==null)return null;if(a instanceof Date&&typeof b=='string')b=pd(b)||b;else if(b instanceof Date&&typeof a=='string')a=pd(a)||a;if(typeof a=='number'&&typeof b=='string'&&b.trim()!==''&&!isNaN(b))b=+b;if(typeof b=='number'&&typeof a=='string'&&a.trim()!==''&&!isNaN(a))a=+a;if(a instanceof Date)a=+a;if(b instanceof Date)b=+b;return a<b?-1:a>b?1:0}
+const cpn=(a,b)=>a==null?(b==null?0:1):b==null?-1:cp(a,b);
+const CMP=(op,x)=>x===null?null:op=='='?x==0:op=='<'?x<0:op=='>'?x>0:op=='<='?x<=0:op=='>='?x>=0:x!=0;
+let DB,CM,T,I,SRC,TR,CORR,TOPQ;
+const cl=x=>structuredClone(x);
+function init(){const E=`7369 SMITH CLERK 7902 17-DEC-80 800 - 20|7499 ALLEN SALESMAN 7698 20-FEB-81 1600 300 30|7521 WARD SALESMAN 7698 22-FEB-81 1250 500 30|7566 JONES MANAGER 7839 02-APR-81 2975 - 20|7654 MARTIN SALESMAN 7698 28-SEP-81 1250 1400 30|7698 BLAKE MANAGER 7839 01-MAY-81 2850 - 30|7782 CLARK MANAGER 7839 09-JUN-81 2450 - 10|7788 SCOTT ANALYST 7566 19-APR-87 3000 - 20|7839 KING PRESIDENT - 17-NOV-81 5000 - 10|7844 TURNER SALESMAN 7698 08-SEP-81 1500 0 30|7876 ADAMS CLERK 7788 23-MAY-87 1100 - 20|7900 JAMES CLERK 7698 03-DEC-81 950 - 30|7902 FORD ANALYST 7566 03-DEC-81 3000 - 20|7934 MILLER CLERK 7782 23-JAN-82 1300 - 10`;
+DB={DEPT:{cols:['DEPTNO','DNAME','LOC'],rows:[[10,'ACCOUNTING','NEW YORK'],[20,'RESEARCH','DALLAS'],[30,'SALES','CHICAGO'],[40,'OPERATIONS','BOSTON']]},
+EMP:{cols:['EMPNO','ENAME','JOB','MGR','HIREDATE','SAL','COMM','DEPTNO'],rows:E.split('|').map(r=>{const a=r.split(' ').map(x=>x=='-'?null:x);return[+a[0],a[1],a[2],a[3]==null?null:+a[3],pd(a[4]),+a[5],a[6]==null?null:+a[6],+a[7]]})},
+DUAL:{cols:['DUMMY'],rows:[['X']]}};CM=cl(DB)}
+function tok(s){const r=/\s*(?:(\d+\.?\d*)|'((?:[^']|'')*)'|"([^"]*)"|([A-Za-z_][\w$#]*)|(<>|!=|<=|>=|\|\||[-+*\/(),.=<>;%]))/y,o=[];let m;while(r.lastIndex<s.length){if(!(m=r.exec(s))){if(s.slice(r.lastIndex).trim())throw Error('ORA-00911: invalid character');break}const e=r.lastIndex,st=e-m[0].trimStart().length;o.push(m[1]!=null?{k:'n',v:+m[1],s:st,e}:m[2]!=null?{k:'s',v:m[2].replace(/''/g,"'"),s:st,e}:m[3]!=null?{k:'q',v:m[3],s:st,e}:m[4]!=null?{k:'w',v:m[4].toUpperCase(),s:st,e}:{k:'p',v:m[5],s:st,e})}return o}
+const isw=(v,o=0)=>{const t=T[I+o];return !!t&&(t.k=='w'||t.k=='p')&&t.v==v},eat=v=>isw(v)?(I++,true):false,exp=v=>{if(!eat(v))throw Error('ORA-00905: missing keyword '+v+' near "'+(T[I]?T[I].v:'end of statement')+'"')};
+const pv=()=>T[I]&&T[I].k=='p'?T[I].v:null,at=()=>T[I]?T[I].s:SRC.length,nm=()=>{const t=T[I++];if(!t||t.k=='n'||t.k=='s')throw Error('ORA-00923: identifier expected');return t.v};
+const al=()=>{if(eat('AS'))return nm();const t=T[I];return t&&(t.k=='q'||t.k=='w'&&!RES.has(t.v))?nm():null};
+function Q(){let l=S();while(isw('UNION')||isw('INTERSECT')||isw('MINUS')){const op=T[I++].v;const all=op=='UNION'&&eat('ALL');l={t:'set',op,all,l,r:S()}}return l}
+function S(){const pos={};pos.SELECT=at();exp('SELECT');const n={t:'sel',d:eat('DISTINCT'),it:[],g:[],o:[],pos};
+do{if(isw('*')){I++;n.it.push({star:1})}else if(T[I]&&T[I].k=='w'&&isw('.',1)&&isw('*',2)){n.it.push({star:T[I].v});I+=3}else{const s=at(),e=E(),x=SRC.slice(s,T[I-1].e);let a=null;if(eat('AS'))a=nm();else if(T[I]&&(T[I].k=='q'||T[I].k=='w'&&!RES.has(T[I].v)))a=nm();n.it.push({e,a,x})}}while(eat(','));
+pos.FROM=at();exp('FROM');n.f=Fr();
+if(isw('WHERE')){pos.WHERE=at();I++;const s=at();n.w=E();n.wx=SRC.slice(s,T[I-1].e)}
+if(isw('GROUP')){pos['GROUP BY']=at();I++;exp('BY');const s=at();do n.g.push(E());while(eat(','));n.gx=SRC.slice(s,T[I-1].e)}
+if(isw('HAVING')){pos.HAVING=at();I++;const s=at();n.h=E();n.hx=SRC.slice(s,T[I-1].e)}
+if(isw('ORDER')){pos['ORDER BY']=at();I++;exp('BY');do{const e=E();let d=0;if(eat('DESC'))d=1;else eat('ASC');n.o.push({e,d})}while(eat(','))}
+n.end=T[I-1].e;return n}
+function Fr(){let l=Sr();for(;;){if(eat(',')){l={t:'j',ty:'CROSS',l,r:Sr()};continue}let ty=null;if(eat('NATURAL'))ty='NAT';else if(isw('INNER')||isw('LEFT')||isw('RIGHT')||isw('FULL')||isw('CROSS')){ty=T[I++].v;eat('OUTER')}if(!ty&&!isw('JOIN'))break;exp('JOIN');ty=ty||'INNER';const r=Sr();let on=null;if(eat('ON'))on=E();l={t:'j',ty,l,r,on}}return l}
+function Sr(){if(eat('(')){const q=Q();exp(')');return{t:'sub',q,a:al()||'SUB'}}const name=nm();return{t:'tab',name,a:al()||name}}
+function E(){let l=A();while(eat('OR'))l={t:'b',op:'OR',l,r:A()};return l}
+function A(){let l=N();while(eat('AND'))l={t:'b',op:'AND',l,r:N()};return l}
+function N(){return eat('NOT')?{t:'not',e:N()}:C()}
+function C(){let l=Ad();for(;;){let ng=false;if(isw('NOT')&&(isw('LIKE',1)||isw('BETWEEN',1)||isw('IN',1))){I++;ng=true}
+if(eat('LIKE'))l={t:'like',l,r:Ad(),ng};
+else if(eat('BETWEEN')){const a=Ad();exp('AND');l={t:'btw',l,a,b:Ad(),ng}}
+else if(eat('IN')){exp('(');let r;if(isw('SELECT'))r={t:'sq',q:Q()};else{r=[];do r.push(E());while(eat(','))}exp(')');l={t:'in',l,r,ng}}
+else if(eat('IS')){const g=eat('NOT');exp('NULL');l={t:'isn',l,ng:g}}
+else if(['=','<','>','<=','>=','<>','!='].includes(pv())){const op=T[I++].v;if(isw('ALL')||isw('ANY')||isw('SOME')){const q=T[I++].v;exp('(');const s=Q();exp(')');l={t:'cmp',op,l,q,s}}else l={t:'cmp',op,l,r:Ad()}}
+else break}return l}
+function Ad(){let l=M();while(['+','-','||'].includes(pv())){const op=T[I++].v;l={t:'b',op,l,r:M()}}return l}
+function M(){let l=U();while(['*','/'].includes(pv())){const op=T[I++].v;l={t:'b',op,l,r:U()}}return l}
+function U(){return eat('-')?{t:'b',op:'-',l:{t:'lit',v:0},r:U()}:P()}
+function P(){const t=T[I++];if(!t)throw Error('ORA-00936: missing expression');
+if(t.k=='n'||t.k=='s')return{t:'lit',v:t.v};
+if(t.k=='p'&&t.v=='('){if(isw('SELECT')){const q=Q();exp(')');return{t:'sq',q}}const e=E();exp(')');return e}
+if(t.k=='w'&&t.v=='NULL')return{t:'lit',v:null};
+if(t.k=='w'&&t.v=='EXISTS'){exp('(');const q=Q();exp(')');return{t:'ex',q}}
+if(t.k=='w'||t.k=='q'){if(t.k=='w'&&isw('(')){I++;const a=[];let st=false,ds=false;if(eat('*'))st=true;else if(!isw(')')){ds=eat('DISTINCT');do a.push(E());while(eat(','))}exp(')');const f={t:'fn',n:t.v,a,st,ds};if(eat('OVER')){exp('(');f.p=[];f.o=[];if(eat('PARTITION')){exp('BY');do f.p.push(E());while(eat(','))}if(eat('ORDER')){exp('BY');do{const e=E();let d=0;if(eat('DESC'))d=1;else eat('ASC');f.o.push({e,d})}while(eat(','))}exp(')');f.t='win'}return f}
+if(isw('.')){I++;return{t:'col',tb:t.v,c:nm()}}return{t:'col',c:t.v}}
+throw Error('ORA-00936: missing expression near "'+t.v+'"')}
+function wk(n,f){if(!n||typeof n!='object')return false;if(Array.isArray(n))return n.some(x=>wk(x,f));if(f(n))return true;if(n.t=='sq'||n.t=='ex')return false;for(const k in n){if(k=='q'||k=='s')continue;if(wk(n[k],f))return true}return false}
+const st=(c,t,cols,rows,x)=>{if(TR)TR.push({c,t,cols:cols.map(k=>k.n??k),rows,...x})};
+function sub(q,c){if(q.cache)return q.cache;const f=CORR;CORR=false;const t=TR;TR=null;const r=run(q,c);TR=t;const cr=CORR;if(!cr)q.cache=r;CORR=cr||f;if(TR&&(q.sh=(q.sh||0)+1)<=1)st('SUBQUERY',cr?'Inner query is correlated: it re-runs for every outer row (first run shown)':'Inner query runs first; its result is handed to the outer query',r.cols,r.rows);return r}
+function ev(n,c){switch(n.t){
+case'lit':return n.v;
+case'idx':return c.row[n.i];
+case'col':{const nme=n.c;if(!n.tb){if(nme=='ROWNUM')return c.rn;if(nme=='ROWID')return'AAAS'+String(1000+(c.ri||0)).padStart(8,'0')+'AAB'}
+for(let x=c;x;x=x.par){const ix=[];x.cols.forEach((k,i)=>{if(k.n==nme&&(!n.tb||k.t==n.tb))ix.push(i)});if(ix.length>1)throw Error('ORA-00918: column ambiguously defined: '+nme);if(ix.length){if(x!==c)CORR=true;return x.row[ix[0]]}}
+throw Error('ORA-00904: "'+nme+'": invalid identifier')}
+case'b':{const a=ev(n.l,c),b=ev(n.r,c),o=n.op;
+if(o=='AND')return a===false||b===false?false:a===null||b===null?null:true;
+if(o=='OR')return a===true||b===true?true:a===null||b===null?null:false;
+if(o=='||')return(a==null?'':sv(a))+(b==null?'':sv(b));
+if(a==null||b==null)return null;
+if(a instanceof Date||b instanceof Date){if(a instanceof Date&&b instanceof Date)return(a-b)/864e5;return new Date(+a+(o=='-'?-1:1)*b*864e5)}
+return o=='+'?a+b:o=='-'?a-b:o=='*'?a*b:a/b}
+case'not':{const v=ev(n.e,c);return v===null?null:!v}
+case'cmp':{if(n.q){const a=ev(n.l,c),rs=sub(n.s,c).rows.map(r=>CMP(n.op,cp(a,r[0])));return n.q=='ALL'?(rs.includes(false)?false:rs.includes(null)?null:true):(rs.includes(true)?true:rs.includes(null)?null:false)}return CMP(n.op,cp(ev(n.l,c),ev(n.r,c)))}
+case'like':{const a=ev(n.l,c),p=ev(n.r,c);if(a==null||p==null)return null;const re=new RegExp('^'+String(p).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*').replace(/_/g,'.')+'$','s');const v=re.test(sv(a));return n.ng?!v:v}
+case'btw':{const a=ev(n.l,c),x=cp(a,ev(n.a,c)),y=cp(a,ev(n.b,c));if(x===null||y===null)return null;const v=x>=0&&y<=0;return n.ng?!v:v}
+case'in':{const a=ev(n.l,c),vs=Array.isArray(n.r)?n.r.map(e=>ev(e,c)):sub(n.r.q,c).rows.map(r=>r[0]);if(a==null)return vs.length?null:n.ng;let v=vs.some(x=>cp(a,x)===0)?true:vs.some(x=>x==null)?null:false;return v===null?null:n.ng?!v:v}
+case'isn':{const v=ev(n.l,c)==null;return n.ng?!v:v}
+case'sq':{const r=sub(n.q,c);if(r.rows.length>1)throw Error('ORA-01427: single-row subquery returns more than one row');return r.rows.length?r.rows[0][0]:null}
+case'ex':return sub(n.q,c).rows.length>0;
+case'win':return c.w.get(n)[c.i];
+case'fn':{if(AG.has(n.n)){if(!c.grp)throw Error('ORA-00934: group function is not allowed here');return agg(n,c)}return fx(n.n,n.a.map(e=>ev(e,c)))}}
+throw Error('Unsupported expression')}
+function agg(n,c){let v=n.st?c.grp.map(()=>1):c.grp.map(r=>ev(n.a[0],{...c,row:r,grp:null})).filter(x=>x!=null);if(n.ds)v=[...new Map(v.map(x=>[sv(x),x])).values()];
+switch(n.n){case'COUNT':return v.length;case'SUM':return v.length?v.reduce((a,b)=>a+b):null;case'AVG':return v.length?v.reduce((a,b)=>a+b)/v.length:null;default:return v.length?v.reduce((a,b)=>cp(a,b)*(n.n=='MAX'?1:-1)>=0?a:b):null}}
+function fx(f,a){const[x,y,z,w]=a;if(f=='NVL')return x==null?y:x;if(x==null)return null;
+switch(f){case'UPPER':return String(x).toUpperCase();case'LOWER':return String(x).toLowerCase();
+case'INITCAP':return String(x).toLowerCase().replace(/(^|[^a-z0-9])([a-z])/g,(m,p,q)=>p+q.toUpperCase());
+case'LENGTH':return String(x).length;case'REVERSE':return[...String(x)].reverse().join('');
+case'REPLACE':return String(x).split(y).join(z==null?'':z);
+case'SUBSTR':{const s=String(x),st=y>0?y-1:y<0?s.length+y:0;return z==null?s.slice(st):s.substr(st,z)}
+case'INSTR':{const s=String(x);let o=w||1,i;if((z||1)>0){i=(z||1)-1;while(o--){i=s.indexOf(y,i);if(i<0)return 0;if(o)i++}return i+1}i=s.length+z;while(o--){i=s.lastIndexOf(y,i);if(i<0)return 0;if(o)i--;if(i<0&&o)return 0}return i+1}
+case'MOD':return y==0?x:x%y;case'ROUND':{const k=10**(y||0);return Math.round(x*k)/k}case'TRUNC':{const k=10**(y||0);return Math.trunc(x*k)/k}
+case'ABS':return Math.abs(x);case'CEIL':return Math.ceil(x);case'FLOOR':return Math.floor(x);
+case'MONTHS_BETWEEN':{const d=x instanceof Date?x:pd(x),e=y instanceof Date?y:pd(y);if(!d||!e)return null;return(d.getFullYear()-e.getFullYear())*12+d.getMonth()-e.getMonth()+(d.getDate()-e.getDate())/31}
+case'TO_CHAR':{const d=x instanceof Date?x:pd(x);if(!d||y==null)return String(x);return String(y).toUpperCase().replace(/YYYY|YY|MONTH|MON|MM|DAY|DY|DD|HH24|HH12|MI|SS/g,t=>({YYYY:d.getFullYear(),YY:p2(d.getFullYear()%100),MONTH:d.toLocaleString('en',{month:'long'}).toUpperCase(),MON:MON[d.getMonth()],MM:p2(d.getMonth()+1),DAY:DAY[d.getDay()],DY:DAY[d.getDay()].slice(0,3),DD:p2(d.getDate()),HH24:p2(d.getHours()),HH12:p2(d.getHours()%12||12),MI:p2(d.getMinutes()),SS:p2(d.getSeconds())})[t])}}
+throw Error('ORA-00904: "'+f+'": invalid identifier')}
+function cw(n,m,rows,cols,pc){if(!n||typeof n!='object')return;if(Array.isArray(n))return n.forEach(x=>cw(x,m,rows,cols,pc));if(n.t=='sq'||n.t=='ex')return;
+if(n.t=='win'){const X=(e,r,i)=>ev(e,{cols,row:r,par:pc,ri:i}),res=new Array(rows.length),P=new Map();rows.forEach((r,i)=>{const k=JSON.stringify(n.p.map(e=>sv2(X(e,r,i))));(P.get(k)||P.set(k,[]).get(k)).push(i)});
+for(const ix of P.values()){const ks=ix.map(i=>n.o.map(o=>X(o.e,rows[i],i)));const ord=ix.map((_,j)=>j).sort((a,b)=>{for(let q=0;q<n.o.length;q++){const r=cpn(ks[a][q],ks[b][q])*(n.o[q].d?-1:1);if(r)return r}return a-b});let rk=0,dr=0;ord.forEach((j,pos)=>{const same=pos&&n.o.every((_,q)=>cpn(ks[ord[pos-1]][q],ks[j][q])==0);if(!same){rk=pos+1;dr++}res[ix[j]]=n.n=='ROW_NUMBER'?pos+1:n.n=='RANK'?rk:dr})}
+m.set(n,res);return}
+for(const k in n)if(k!='q'&&k!='s')cw(n[k],m,rows,cols,pc)}
+function from(n,pc){if(n.t=='tab'){const t=DB[n.name];if(!t)throw Error('ORA-00942: table or view does not exist');return{cols:t.cols.map(c=>({t:n.a,n:c})),rows:t.rows}}
+if(n.t=='sub'){const t=TR;TR=null;const r=run(n.q,pc);TR=t;st('SUBQUERY','Inline view (inner query) runs first and acts like a table',r.cols,r.rows);return{cols:r.cols.map(c=>({t:n.a,n:c.n})),rows:r.rows}}
+const L=from(n.l,pc),R=from(n.r,pc),ty=n.ty;let cols=[...L.cols,...R.cols],rows=[];
+const cm=ty=='NAT'?L.cols.filter(a=>R.cols.some(b=>b.n==a.n)).map(a=>a.n):[];
+const ok=(l,r)=>ty=='NAT'?cm.every(k=>cp(l[L.cols.findIndex(c=>c.n==k)],r[R.cols.findIndex(c=>c.n==k)])===0):n.on?ev(n.on,{cols,row:[...l,...r],par:pc})===true:true;
+const mr=new Set();L.rows.forEach(l=>{let m=0;R.rows.forEach((r,j)=>{if(ok(l,r)){rows.push([...l,...r]);m=1;mr.add(j)}});if(!m&&(ty=='LEFT'||ty=='FULL'))rows.push([...l,...R.cols.map(()=>null)])});
+if(ty=='RIGHT'||ty=='FULL')R.rows.forEach((r,j)=>{if(!mr.has(j))rows.push([...L.cols.map(()=>null),...r])});
+if(cm.length){const keep=cols.map((k,i)=>i<L.cols.length||!cm.includes(k.n));cols=cols.filter((_,i)=>keep[i]);rows=rows.map(r=>r.filter((_,i)=>keep[i]))}
+return{cols,rows}}
+function W(cols,rows,w,wx,pc){const kept=[],mk=[];let cnt=0;rows.forEach((r,i)=>{const v=ev(w,{cols,row:r,par:pc,rn:cnt+1,ri:i});mk.push(v===true);if(v===true){kept.push(r);cnt++}});
+if(TR){if(rows.length<=25)rows.forEach((r,i)=>st('WHERE','Row '+(i+1)+': '+wx+'  →  '+(mk[i]?'TRUE ✓ row kept':'FALSE or NULL ✗ row rejected'),cols,rows,{mk:mk.slice(0,i+1),hl:[i]}));st('WHERE','WHERE finished: '+kept.length+' of '+rows.length+' rows kept',cols,kept)}return{kept,mk}}
+function run(q,pc){
+if(q.t=='set'){const t=TR;TR=null;const a=run(q.l,pc),b=run(q.r,pc);TR=t;st('SET','Left query result',a.cols,a.rows);st('SET','Right query result',b.cols,b.rows);const K=r=>JSON.stringify(r.map(sv2));let rows;
+if(q.op=='UNION'&&q.all)rows=[...a.rows,...b.rows];else{const kb=new Set(b.rows.map(K)),s=q.op=='UNION'?[...a.rows,...b.rows]:q.op=='INTERSECT'?a.rows.filter(r=>kb.has(K(r))):a.rows.filter(r=>!kb.has(K(r)));rows=[...new Map(s.map(r=>[K(r),r])).values()].sort((x,y)=>{for(let i=0;i<x.length;i++){const d=cpn(x[i],y[i]);if(d)return d}return 0})}
+st('SET',q.op+(q.all?' ALL':'')+': '+(q.all?'combine and keep duplicates':q.op=='UNION'?'combine, remove duplicates, sort':q.op=='INTERSECT'?'keep only common rows':'keep left rows that are not in the right result'),a.cols,rows);return{cols:a.cols,rows}}
+let{cols,rows}=from(q.f,pc);
+st('FROM',q.f.t=='tab'?'FROM runs first: Oracle opens table '+q.f.name+' and loads all '+rows.length+' rows ('+cols.length+' columns)':'FROM runs first: the table(s) are read and combined (joined) – '+rows.length+' rows, '+cols.length+' columns',cols,rows);
+if(q.w)rows=W(cols,rows,q.w,q.wx,pc).kept;
+const its=[];q.it.forEach(it=>{if(it.star)cols.forEach((k,i)=>{if(it.star===1||k.t==it.star)its.push({n:k.n,e:{t:'idx',i}})});else its.push({n:it.a||(it.e.t=='col'?it.e.c:it.x.toUpperCase()),e:it.e})});
+const ag=q.g.length||[...its.map(i=>i.e),q.h,...q.o.map(o=>o.e)].some(e=>wk(e,x=>x.t=='fn'&&AG.has(x.n)));let units;
+if(ag){const G=new Map();rows.forEach(r=>{const kv=q.g.map(e=>ev(e,{cols,row:r,par:pc})),k=JSON.stringify(kv.map(sv2));(G.get(k)||G.set(k,{kv,rows:[]}).get(k)).rows.push(r)});if(!q.g.length&&!G.size)G.set('',{kv:[],rows:[]});
+let gs=[...G.values()].sort((a,b)=>{for(let i=0;i<a.kv.length;i++){const d=cpn(a.kv[i],b.kv[i]);if(d)return d}return 0}).map(g=>({kv:g.kv,rows:g.rows,ctx:{cols,row:g.rows[0]||cols.map(()=>null),grp:g.rows,par:pc}}));
+const lb=g=>q.g.length?q.gx+' = '+g.kv.map(v=>v==null?'null':sv(v)).join(', '):'all rows';
+st('GROUP BY',q.g.length?'Rows with the same '+q.gx+' are put into one group (from here Oracle works group by group)':'No GROUP BY: all rows form a single group for the group function',cols,[],{g:gs.map(g=>({k:lb(g),rows:g.rows}))});
+if(q.h){const ok=gs.map(g=>ev(q.h,g.ctx)===true);st('HAVING','HAVING '+q.hx+' is checked once per group',cols,[],{g:gs.map((g,i)=>({k:lb(g),rows:g.rows,ok:ok[i]}))});gs=gs.filter((_,i)=>ok[i])}
+units=gs.map(g=>g.ctx)}
+else{const m=new Map();its.forEach(it=>cw(it.e,m,rows,cols,pc));units=rows.map((r,i)=>({cols,row:r,par:pc,rn:i+1,ri:i,w:m,i}))}
+let out=units.map(u=>({r:its.map(it=>ev(it.e,u)),u}));
+st('SELECT',ag?'SELECT runs group by group: one output row per group':'SELECT evaluates the listed columns / expressions for every remaining row and prepares the result table',its,out.map(o=>o.r));
+if(q.d){const s=new Set();out=out.filter(o=>{const k=JSON.stringify(o.r.map(sv2));return s.has(k)?false:(s.add(k),true)});st('DISTINCT','DISTINCT removes duplicate rows from the result',its,out.map(o=>o.r))}
+if(q.o.length){const oc=q.o.map(o=>{const e=o.e;if(e.t=='lit'&&typeof e.v=='number')return r=>r.r[e.v-1];if(e.t=='col'&&!e.tb){const ix=its.findIndex(i=>i.n==e.c);if(ix>=0)return r=>r.r[ix]}return r=>ev(e,r.u)});
+const ks=new Map(out.map(o=>[o,oc.map(f=>f(o))]));out.sort((a,b)=>{for(let i=0;i<oc.length;i++){const d=cpn(ks.get(a)[i],ks.get(b)[i])*(q.o[i].d?-1:1);if(d)return d}return 0});st('ORDER BY','ORDER BY sorts the result table (runs last, after SELECT)',its,out.map(o=>o.r))}
+return{cols:its.map(i=>({n:i.n})),rows:out.map(o=>o.r)}}
+// ---------- statements ----------
+const tb=n=>DB[n]||(()=>{throw Error('ORA-00942: table or view does not exist')})(),M_=m=>{st('DONE',m,['Result'],[[m]]);return{cols:[{n:'Result'}],rows:[[m]]}};
+function exec(sql){SRC=sql;T=tok(sql);I=0;TR=[];CORR=false;TOPQ=null;const f=T[0]&&T[0].v;
+if(f=='SELECT'){const q=Q();if(I<T.length)throw Error('ORA-00933: SQL command not properly ended');TOPQ=q.t=='sel'?q:null;const r=run(q,null);st('RESULT',r.rows.length+' row(s) selected.',r.cols,r.rows);return r}
+if(f=='COMMIT'){CM=cl(DB);return M_('Commit complete: the changes are permanent, ROLLBACK cannot undo them now.')}
+if(f=='ROLLBACK'){DB=cl(CM);return M_('Rollback complete: uncommitted DML was undone, tables are back to the last COMMIT.')}
+I++;
+if(f=='DESC'||f=='DESCRIBE'){const t=tb(nm());st('DESC','Structure of the table',['Name'],t.cols.map(c=>[c]));return{cols:[{n:'Name'}],rows:t.cols.map(c=>[c])}}
+if(f=='INSERT'){exp('INTO');const t=tb(nm());let cs=t.cols;if(isw('(')&&!isw('SELECT',1)){I++;cs=[];do cs.push(nm());while(eat(','));exp(')')}let rs;if(eat('VALUES')){exp('(');const v=[];do v.push(ev(E(),{cols:[],row:[]}));while(eat(','));exp(')');rs=[v]}else rs=run(Q(),null).rows;
+st('FROM','Table before INSERT',t.cols,[...t.rows]);const nr=rs.map(v=>t.cols.map(c=>{const i=cs.indexOf(c);return i<0?null:v[i]}));t.rows.push(...nr);
+st('INSERT','New row(s) added (highlighted) – not permanent until COMMIT',t.cols,t.rows,{hl:nr.map((_,i)=>t.rows.length-nr.length+i)});return M_(nr.length+' row(s) created.')}
+if(f=='UPDATE'||f=='DELETE'){if(f=='DELETE')eat('FROM');const name=nm(),t=tb(name),cols=t.cols.map(n=>({t:name,n}));let sets=[];if(f=='UPDATE'){exp('SET');do{const c=nm();exp('=');sets.push([c,E()])}while(eat(','))}
+let w=null,wx='';if(eat('WHERE')){const s=at();w=E();wx=SRC.slice(s,T[I-1].e)}if(I<T.length)throw Error('ORA-00933: SQL command not properly ended');
+st('FROM','Table '+name+' is opened',t.cols,[...t.rows]);const mk=w?W(cols,t.rows,w,wx,null).mk:t.rows.map(()=>true),hl=mk.map((m,i)=>m?i:-1).filter(i=>i>=0);
+if(f=='UPDATE'){t.rows.forEach((r,i)=>{if(mk[i]){const v=sets.map(([c,e])=>ev(e,{cols,row:r}));sets.forEach(([c],j)=>r[t.cols.indexOf(c)]=v[j])}});st('UPDATE',hl.length+' row(s) updated (highlighted) – not permanent until COMMIT',t.cols,t.rows,{hl})}
+else{t.rows=t.rows.filter((_,i)=>!mk[i]);st('DELETE',hl.length+' row(s) removed – ROLLBACK can still bring them back',t.cols,t.rows)}
+DB[name]=t;return M_(hl.length+' row(s) '+(f=='UPDATE'?'updated.':'deleted.'))}
+if(f=='CREATE'){exp('TABLE');const name=nm();if(DB[name])throw Error('ORA-00955: name is already used by an existing object');
+if(eat('AS')){const r=run(Q(),null);DB[name]={cols:r.cols.map(c=>c.n),rows:r.rows.map(x=>[...x])}}else{exp('(');const cs=[];do{cs.push(nm());let d=0;while(I<T.length&&!(d==0&&(isw(',')||isw(')')))){if(isw('('))d++;if(isw(')'))d--;I++}}while(eat(','));exp(')');DB[name]={cols:cs,rows:[]}}
+CM=cl(DB);st('CREATE','Table created with columns '+DB[name].cols.join(', ')+' (DDL auto-commits)',DB[name].cols,DB[name].rows);return M_('Table created.')}
+if(f=='DROP'){exp('TABLE');const n=nm();tb(n);delete DB[n];CM=cl(DB);return M_('Table dropped (DDL auto-commit).')}
+if(f=='TRUNCATE'){exp('TABLE');const n=nm(),t=tb(n);const c=t.rows.length;t.rows=[];CM=cl(DB);return M_('Table truncated: '+c+' rows removed, structure kept, cannot be rolled back.')}
+return M_((f||'')+' is explained in your notes but is not simulated in this lab. Try SELECT, INSERT, UPDATE, DELETE, CREATE, TRUNCATE, DROP, COMMIT, ROLLBACK.')}
+// ---------- UI ----------
+const $=s=>document.querySelector(s),H=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let cur=0,steps=[],si=0,last='',tm=0,done=[];try{done=JSON.parse(ls('done')||'[]')}catch(e){}
+const dv=v=>v==null?'<i>null</i>':H(typeof v=='number'?+v.toFixed(4):sv(v));
+function tbl(cols,rows,x={}){const mk=x.mk,hl=x.hl||[];return'<div class="sc"><table><tr>'+(mk?'<th></th>':'')+cols.map(c=>'<th>'+H(c.n??c)+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr class="'+(hl.includes(i)?'cur ':'')+(mk?(mk[i]===true?'ok':mk[i]===false?'no':'pend'):'')+'">'+(mk?'<td>'+(mk[i]===true?'✓':mk[i]===false?'✗':'')+'</td>':'')+r.map(v=>'<td>'+dv(v)+'</td>').join('')+'</tr>').join('')+'</table></div>'+(rows.length?'':'<p class="m">no rows</p>')}
+const L=[];TP.forEach((t,ti)=>t[1].forEach((s,si)=>L.push({ti,si,k:ti+'.'+si,s})));let open=new Set([0]);
+const parts=s=>(s.match(/(?:'[^']*'|[^;'])+/g)||[]).map(x=>x.trim()).filter(Boolean);
+function fresh(sql){const a=DB,b=CM;init();try{let r;for(const p of parts(sql))r=exec(p);return r}finally{DB=a;CM=b}}
+function side(){let h='';TP.forEach((t,ti)=>{h+='<button class="tp" data-t="'+ti+'">'+(open.has(ti)?'▾ ':'▸ ')+H(t[0])+'</button>';if(open.has(ti))L.filter(x=>x.ti==ti).forEach(x=>{h+='<button class="sb'+(L[cur]===x?' on':'')+'" data-n="'+L.indexOf(x)+'">'+(done.includes(x.k)?'✓ ':'')+H(x.s[0])+'</button>'})});$('#side').innerHTML=h;$('#prog').textContent=done.length+' / '+L.length+' subtopics done'}
+let EXP=null;
+function topic(n){cur=n;const x=L[n],s=x.s;open.add(x.ti);$('#tk').textContent=s[3];$('#cnt').textContent=(n+1)+' / '+L.length;$('#st').textContent=s[0];$('#tn').textContent=TP[x.ti][0];$('#ex1').textContent=s[1];$('#exq').textContent=s[2];
+$('#sql').value='';$('#res').innerHTML='<p class="m">No results yet. Write a query and press Run.</p>';$('#fb').textContent='';$('#viz').hidden=true;
+$('#hbox').hidden=$('#sbox').hidden=true;$('#hbox').textContent='Hint: '+(s[5]||'Read the explanation, then adapt the example to the task.');$('#sbox').textContent=s[4]||'(Read-only topic: nothing to run here.)';
+init();EXP=null;if(s[4]){try{EXP=fresh(s[4]);$('#exp').innerHTML=tbl(EXP.cols,EXP.rows);$('#exn').textContent=EXP.rows.length+' rows'}catch(e){$('#exp').innerHTML='<p class="err">'+H(e.message)+'</p>'}}else{$('#exp').innerHTML='<p class="m">Nothing to run for this subtopic.</p>';$('#exn').textContent=''}
+side();tabs()}
+function tabs(){$('#tbs').innerHTML=Object.entries(DB).map(([k,t])=>'<b>'+k+'</b> ('+t.cols.join(', ')+') – '+t.rows.length+' rows').join('<br>')}
+function go(stepMode){clearInterval(tm);tm=0;$('#play').textContent='▶ Auto';try{const parts=($('#sql').value.match(/(?:'[^']*'|[^;'])+/g)||[]).map(s=>s.trim()).filter(Boolean);if(!parts.length)return;let r;for(const p of parts){last=p;r=exec(p)}steps=TR;si=stepMode?0:steps.length-1;$('#res').innerHTML=tbl(r.cols,r.rows)+'<p class="m">'+r.rows.length+' row(s)</p>';viz()}catch(e){$('#res').innerHTML='<p class="err">'+H(e.message)+'</p>';$('#viz').hidden=true}tabs()}
+function viz(){const s=steps[si];$('#viz').hidden=false;const cs=[...new Set(steps.map(x=>x.c))];
+$('#chips').innerHTML=cs.map(c=>'<button class="chip'+(c==s.c?' on':'')+'" data-c="'+c+'">'+c+'</button>').join('<span>→</span>');
+$('#pos').textContent='Step '+(si+1)+' of '+steps.length;let h=H(last);
+if(TOPQ){const ps=Object.entries(TOPQ.pos).filter(([,v])=>v!=null).sort((a,b)=>a[1]-b[1]),act=s.c=='DISTINCT'?'SELECT':s.c;h=ps.map(([k,v],i)=>'<span class="'+(k==act?'hl':'')+'">'+H(last.slice(v,i+1<ps.length?ps[i+1][1]:TOPQ.end))+'</span>').join(' ')}
+$('#qh').innerHTML=h;$('#sd').innerHTML='<p class="tx">'+H(s.t)+'</p>'+(s.g?s.g.map(g=>'<div class="grp'+(g.ok===false?' no':'')+'"><b>'+H(g.k)+'</b>'+(g.ok===undefined?'':g.ok?' ✓ group kept':' ✗ group rejected')+tbl(s.cols,g.rows)+'</div>').join(''):tbl(s.cols,s.rows,s))}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.t!=null){const t=+b.dataset.t;open.has(t)?open.delete(t):open.add(t);side()}
+else if(b.dataset.n!=null)topic(+b.dataset.n);
+else if(b.dataset.c){si=steps.findIndex(x=>x.c==b.dataset.c);viz()}});
+$('#run').onclick=()=>go(false);$('#stp').onclick=()=>go(true);
+$('#rst').onclick=()=>{init();tabs();$('#res').innerHTML='<p class="m">Data reset to the original tables.</p>';$('#viz').hidden=true};
+$('#prv').onclick=()=>cur>0&&topic(cur-1);$('#nxt').onclick=()=>cur<L.length-1&&topic(cur+1);
+$('#hnt').onclick=()=>{$('#hbox').hidden=!$('#hbox').hidden};$('#sol').onclick=()=>{$('#sbox').hidden=!$('#sbox').hidden};
+$('#lde').onclick=()=>{$('#sql').value=L[cur].s[2];$('#sql').focus()};
+$('#chk').onclick=()=>{const fb=$('#fb');if(!EXP){fb.textContent='This subtopic has no runnable task. Read the notes.';return}try{const u=fresh($('#sql').value),k=r=>JSON.stringify(r.rows.map(x=>x.map(sv2)));let a=u.rows.map(x=>JSON.stringify(x.map(sv2))),b=EXP.rows.map(x=>JSON.stringify(x.map(sv2)));if(!/ORDER\s+BY/i.test(L[cur].s[4])){a.sort();b.sort()}
+if(u.cols.length==EXP.cols.length&&a.join('|')==b.join('|')){fb.innerHTML='<span class="okc">✔ Correct! Your output matches the expected output.</span>';if(!done.includes(L[cur].k)){done.push(L[cur].k);ls('done',JSON.stringify(done));side()}}else fb.innerHTML='<span class="err">✗ Not yet: your output has '+u.cols.length+' column(s) and '+u.rows.length+' row(s); expected '+EXP.cols.length+' column(s) and '+EXP.rows.length+' row(s) (or the values differ). Try the hint.</span>'}catch(er){fb.innerHTML='<span class="err">'+H(er.message)+'</span>'}};
+$('#f').onclick=()=>{si=0;viz()};$('#l').onclick=()=>{si=steps.length-1;viz()};$('#p').onclick=()=>{if(si>0){si--;viz()}};$('#n').onclick=()=>{if(si<steps.length-1){si++;viz()}};
+$('#play').onclick=()=>{if(tm){clearInterval(tm);tm=0;$('#play').textContent='▶ Auto'}else{$('#play').textContent='⏸ Pause';tm=setInterval(()=>{if(si<steps.length-1){si++;viz()}else{clearInterval(tm);tm=0;$('#play').textContent='▶ Auto'}},900)}};
+$('#sql').addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();go(false)}});
+init();topic(0);
+</script></body></html>
